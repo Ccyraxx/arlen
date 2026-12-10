@@ -1,0 +1,28 @@
+CREATE DATABASE IF NOT EXISTS banco_clientes;
+USE banco_clientes;
+CREATE TABLE IF NOT EXISTS clientes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(70) NOT NULL,
+    cpf VARCHAR(11) NOT NULL UNIQUE,
+    email VARCHAR(50) NOT NULL UNIQUE,
+    senha VARCHAR(255) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS conta (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    cliente_id INT NOT NULL UNIQUE,
+    numero INT NOT NULL UNIQUE,
+    agencia VARCHAR(10) NOT NULL,
+    saldo DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
+    limiteDeCredito DECIMAL(10, 2) NOT NULL DEFAULT 500.00,
+    status TINYINT(1) NOT NULL DEFAULT 1,
+    CONSTRAINT fk_conta_cliente FOREIGN KEY (cliente_id) REFERENCES clientes(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS transacao (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    cliente_id INT NOT NULL,
+    tipo VARCHAR(40) NOT NULL,
+    valor DECIMAL(10, 2) NOT NULL,
+    data DATETIME NOT NULL,
+    descricao VARCHAR(255),
+    CONSTRAINT fk_transacao_cliente FOREIGN KEY (cliente_id) REFERENCES clientes(id) ON DELETE CASCADE
+);

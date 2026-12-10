@@ -1,0 +1,20 @@
+SISTEMA BANCARIO - COMO EXECUTAR
+
+1. Abra o phpMyAdmin.
+2. Importe o arquivo cliente.sql. Ele cria o banco banco_clientes e as tabelas clientes, conta e transacao.
+3. Confira os dados de conexao em Util/Conexao.php:
+   - servidor: localhost:3306
+   - banco: banco_clientes
+   - usuario: root
+   - senha: bancodedados
+   Se a senha do seu MySQL for diferente, altere esse arquivo.
+4. Execute no terminal, dentro desta pasta:
+   php execucao.php
+
+O cadastro cria automaticamente uma conta para o cliente. O numero da conta e gerado a partir do ID do cliente, a agencia e 0001, o saldo inicial e zero e o limite de credito inicial e R$ 500,00.
+
+O menu principal permite cadastrar, listar, buscar e excluir clientes. Depois do login, o menu da conta permite atualizar dados, alterar senha, depositar, sacar, transferir, consultar saldo, limite e status, ativar/desativar conta e consultar extrato.
+
+As operacoes reais de deposito, saque e transferencia atualizam o saldo no banco e registram a movimentacao. A opcao "Registrar transacao manual" apenas cria um registro no historico e nao altera o saldo.
+
+Observacao: o saque e a transferencia usam apenas o saldo disponivel; o limite de credito e consultado, mas nao e usado para permitir saldo negativo.
